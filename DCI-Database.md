@@ -1,6 +1,6 @@
-create database dci3;
+create database dci;
 
-use dci3;
+use dci;
 
 create table customer_info ( c_id int auto_increment primary key, first_name varchar(20) not null, middle_name varchar(20), last_name varchar(20) not null, date_of_birth varchar(10), SSN int(9), app_date datetime default null, delete_acc_date datetime default null, active tinyint default 1, -- 0 = inactive, 1 = active email varchar(25) not null, password varchar(45) not null, street_address varchar(25), apt_number smallint, city varchar(20) , state varchar(2), zip_code int(5), country varchar(20), phone varchar(10) , mobile varchar(10), secondary_address varchar(50) );
 
