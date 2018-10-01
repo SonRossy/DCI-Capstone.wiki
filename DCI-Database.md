@@ -1,3 +1,4 @@
+** In order to implement this code on your local device, goin into "edit" mode and copy from there. Create each table one by one**
 
 create database dci;
 
