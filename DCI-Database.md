@@ -1,3 +1,4 @@
+
 create database dci;
 
 use dci;
@@ -9,8 +10,8 @@ create table customer_info (
 	last_name varchar(20) not null,
 	date_of_birth varchar(10),
 	SSN int(9),
-	app_date timestamp default current_timestamp,
-	delete_acc_date timestamp default null,
+	app_date datetime default null,
+	delete_acc_date datetime default null,
 	active tinyint default 1, -- 0 = inactive, 1 = active
 	email varchar(25) not null,
 	password varchar(45) not null,
@@ -54,3 +55,11 @@ create table customer_employment (
 
 alter table customer_employment  add foreign key(c_id)
 references customer_info(c_id) on delete set null;
+
+
+insert into customer_info(first_name, last_name, date_of_birth, email,password) 
+	values('Hugo', 'Herrera', '1997-0 4-17', 'sondorvil@gmail.com','1234567');
+
+insert into customer_status (c_id) values((select c_id from customer_info where email like "sondorvil@gmail.com"));
+
+insert into customer_employment (c_id) values((select c_id from customer_info where email like "sondorvil@gmail.com"));
