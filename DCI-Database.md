@@ -10,8 +10,8 @@ create table customer_info (
 	last_name varchar(20) not null,
 	date_of_birth varchar(10),
 	SSN int(9),
-	app_date datetime default null,
-	delete_acc_date datetime default null,
+	app_date datetime default current_timestamp,
+	delete_acc_date datetime default current_timestamp,
 	active tinyint default 1, -- 0 = inactive, 1 = active
 	email varchar(25) not null,
 	password varchar(45) not null,
